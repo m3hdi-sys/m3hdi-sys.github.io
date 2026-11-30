@@ -95,7 +95,7 @@
                     <div style="color:#94a3b8; margin-bottom:8px;">Cliquez sur une commande ci-dessus ou tapez <span style="color:#fff;">help</span> :</div>
                     <div><span style="color:#34d399;">mehdi@galaxy-node:~$</span> status</div>
                     <div style="color:#e2e8f0; margin-bottom:8px;">
-                        • Poste : Administrateur Systèmes & Réseaux (Alternance @ Io.sys 2.21)<br>
+                        • Poste : Technicien Informatique (Alternance @ Io.sys 2.21)<br>
                         • Formation : BTS SIO SISR (Ingetis, Paris)<br>
                         • Spécialités : Proxmox LXC, Mini-SOC Wazuh, VPN IPsec & GitLab CI/CD
                     </div>
@@ -606,6 +606,7 @@
                         <ul class="card-list">
                             <li><strong>Investigation numérique :</strong> Traçabilité, analyse d'en-têtes et extraction de métadonnées (Forensic).</li>
                             <li><strong>GeoINT / IMINT :</strong> Géolocalisation précise et analyse d'images satellites.</li>
+                            <li><strong>Rapport d'incident :</strong> Synthèse des découvertes et rédaction de rapports détaillés sur les menaces potentielles.</li>
                         </ul>
                     </div>
                     <div>
@@ -774,11 +775,11 @@
                     <div class="timeline">
                         <div class="tl-item">
                             <div class="tl-head">
-                                <span class="tl-title">Administrateur Systèmes & Réseaux (Alternance)</span>
+                                <span class="tl-title">Technicien Informatique (Alternance)</span>
                                 <span class="tl-date">2025 - 2027</span>
                             </div>
-                            <div class="tl-sub">Io.sys 2.21, Paris</div>
-                            <div class="tl-desc">Administration systèmes et réseaux, déploiement de pipelines CI/CD (GitLab/Docker), gestion d'infrastructures serveurs et automatisation des processus métiers via N8N.</div>
+                            <div class="tl-sub">Io.sys 2.21, Paris (en mission en cabinet de gestion d'entreprise)</div>
+                            <div class="tl-desc">Assistance informatique quotidienne (maintenance, configuration et dépannage des outils du cabinet), participation à la mise en place technique de la facturation électronique et automatisation des processus comptables (développement d'outils internes, workflows N8N, pipelines GitLab CI/CD).</div>
                         </div>
 
                         <div class="tl-item">
@@ -1699,8 +1700,61 @@ crypto map VPN-MAP 10 ipsec-isakmp
                 <button class="modal-close" onclick="closeAllModals()">✕ FERMER</button>
             </div>
             <div class="modal-content">
-                <div class="report-main-title">Atelier Forensic & GeoINT (CyberSup Puteaux)</div>
-                <div class="report-Binome">Investigation Numérique, Métadonnées EXIF & Imagerie Satellite</div>
+                <div class="report-main-title">Compte-rendu : Atelier Forensic OSINT/GeoINT</div>
+                <div class="report-Binome">Atelier pratique CyberSup (Puteaux) • Investigation Numérique &amp; Géolocalisation</div>
+
+                <div class="report-tags">
+                    <span class="tech-tag">Forensics</span>
+                    <span class="tech-tag">OSINT</span>
+                    <span class="tech-tag">GeoINT</span>
+                    <span class="tech-tag">Investigation Numérique</span>
+                </div>
+
+                <div class="objective-callout">
+                    <strong>OBJECTIF :</strong> Identifier la localisation géographique exacte de différentes scènes en exploitant uniquement des traces numériques et des données issues de sources ouvertes (OSINT/GeoINT).
+                </div>
+
+                <div class="doc-section">
+                    <h3>1. Contexte et Méthodologie</h3>
+                    <p>Ce projet s'est déroulé dans le cadre d'un atelier de mise en pratique. Il a nécessité l'application d'une méthode de recherche rigoureuse pour trier les informations pertinentes, formuler des hypothèses et les vérifier techniquement.</p>
+
+                    <h4>Environnement de travail</h4>
+                    <p>Afin de mener à bien les recherches de manière fiable, l'environnement nécessitait l'utilisation de navigateurs paramétrés pour l'investigation et de divers outils d'extraction de métadonnées.</p>
+
+                    <h4>Processus d'analyse</h4>
+                    <p>La méthode a suivi les étapes suivantes :</p>
+                    <ul>
+                        <li><strong>Collecte :</strong> Identification des indices visuels ou textuels initiaux.</li>
+                        <li><strong>Traitement :</strong> Extraction des données associées (métadonnées EXIF, par exemple).</li>
+                        <li><strong>Analyse :</strong> Croisement des informations avec des services de cartographie.</li>
+                        <li><strong>Validation :</strong> Confirmation des coordonnées via plusieurs sources indépendantes.</li>
+                    </ul>
+                </div>
+
+                <div class="doc-section">
+                    <h3>2. Techniques Utilisées</h3>
+
+                    <h4>Recherche en Sources Ouvertes (OSINT)</h4>
+                    <p>L'utilisation de requêtes avancées (<span class="inline-code">Google Dorks</span>) a permis de cibler des informations précises indexées sur le web. La recherche s'est également appuyée sur la consultation de registres publics et de réseaux sociaux pour comprendre le contexte des cas étudiés.</p>
+
+                    <h4>Géolocalisation d'images (GeoINT)</h4>
+                    <p>Face à des images sans données de localisation directes, l'analyse s'est concentrée sur les détails de l'environnement visuel :</p>
+                    <ul>
+                        <li>Observation de l'architecture, du relief et de la végétation.</li>
+                        <li>Étude de la signalisation routière et des textes visibles.</li>
+                        <li>Recherche inversée d'images couplée à des outils de cartographie dynamique (Google Earth, Street View).</li>
+                        <li>Analyse des ombres pour déduire l'orientation et l'heure approximative.</li>
+                    </ul>
+                </div>
+
+                <div class="doc-section" style="margin-bottom: 10px;">
+                    <h3>3. Validation et Résultats</h3>
+                    <p>L'efficacité de cette méthode a été prouvée par la résolution des différents cas pratiques. Le croisement des recherches OSINT et de l'analyse visuelle GeoINT a permis d'obtenir des coordonnées GPS très précises pour chaque situation.</p>
+
+                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 10px; padding: 18px 22px; margin-top: 20px; text-align: center; color: #34d399; font-weight: 700; font-size: 0.96rem;">
+                        ✅ Résultat : Localisations exactes identifiées. Compétences en recherche d'informations et analyse d'images (Forensic) validées.
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1745,7 +1799,7 @@ crypto map VPN-MAP 10 ipsec-isakmp
         const termInput = document.getElementById('hero-term-input');
         const cmdResponses = {
             'help': `Commandes disponibles : <span style="color:#38bdf8;">status</span>, <span style="color:#38bdf8;">soc</span>, <span style="color:#38bdf8;">lxc</span>, <span style="color:#38bdf8;">ctf</span>, <span style="color:#38bdf8;">veille</span>, <span style="color:#38bdf8;">clear</span>`,
-            'status': `• Opérateur : <strong>Mehdi BEN MOULAY</strong><br>• Poste : <strong>Administrateur Systèmes & Réseaux</strong> (Alternance @ Io.sys 2.21)<br>• Formation : BTS SIO SISR (Ingetis, Paris)`,
+            'status': `• Opérateur : <strong>Mehdi BEN MOULAY</strong><br>• Poste : <strong>Technicien Informatique</strong> (Alternance @ Io.sys 2.21)<br>• Formation : BTS SIO SISR (Ingetis, Paris)`,
             'soc': `🛡️ <strong>Mini-SOC Wazuh & Blue Team :</strong><br>• Detection Engineering : Règle XML 100005 PCRE2 (Atomic Red Team / MITRE T1547.001)<br>• Défense Active : Bannissement dynamique via iptables (60s DROP sur brute-force SSH)`,
             'lxc': `🐳 <strong>Homelab Proxmox VE (5 conteneurs LXC) :</strong><br>• CT 109 (192.168.0.50) : Bot Discord Python (boutons d'allumage, SSH par clés)`,
             'ctf': `🏆 <strong>Palmarès CTF & Write-Ups :</strong><br>• Opération Icare & AEGIS (AAE / Root-Me) : 11 missions Blue Team validées<br>• Bpifrance BIG 2026 : <span style="color:#fbbf24;">8e/21</span> (Finale Accor Arena)<br>• CTF Deep Threats (DGA) : 22 challenges résolus en 6 chapitres`,
