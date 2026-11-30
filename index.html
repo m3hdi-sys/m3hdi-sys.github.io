@@ -7,8 +7,8 @@
     <!-- Favicon / Icône pour l'onglet de la page -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b1120' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><path d='M9 12l2 2 4-4' stroke='%2310b981'/></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- ?v=12 force le navigateur à charger le style de l'encadré Problématique -->
-    <link rel="stylesheet" href="style.css?v=12">
+    <!-- ?v=13 force le navigateur à charger le CSS complet avec Icare & AEGIS -->
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
                 <div class="btn-group">
                     <a href="CV-Mehdi-BENMOULAY-BTS.pdf" target="_blank" class="btn btn-primary">📥 Télécharger mon CV (PDF)</a>
                     <a href="#projets" class="btn btn-secondary">🛠️ Comptes-Rendus Projets</a>
-                    <a href="#writeups" class="btn btn-secondary">🚩 Write-Ups Deep Threats (6 Chapitres)</a>
+                    <a href="#writeups" class="btn btn-secondary">🚩 Write-Ups CTF (Icare &amp; Deep Threats)</a>
                     <a href="https://github.com/m3hdi-sys" target="_blank" class="btn btn-secondary">🐙 GitHub</a>
                     <a href="https://www.linkedin.com/in/mehdi-ben-moulay/" target="_blank" class="btn btn-secondary">🔗 LinkedIn</a>
                 </div>
@@ -389,11 +389,40 @@
             </div>
         </section>
 
-        <!-- SECTION 3 : RAPPORTS D'INVESTIGATION (WRITE-UPS DEEP THREATS EN 6 CHAPITRES COMPLETS) -->
+        <!-- SECTION 3 : RAPPORTS D'INVESTIGATION (WRITE-UPS ICARE & AEGIS + DEEP THREATS) -->
         <section id="writeups" class="reveal">
             <div class="section-header">
                 <span class="section-tag">// 03. Méthodologie détaillée de mes investigations avec une approche orientée Blue Team, CTI et OSINT</span>
                 <h3 class="section-title">Rapports d'Investigation (Write-Ups)</h3>
+            </div>
+
+            <!-- BANNIÈRE + CARTE OPÉRATION ICARE & AEGIS (ARMÉE DE L'AIR ET DE L'ESPACE) -->
+            <div class="dt-banner-card">
+                <div class="dt-logo-badge" style="background:#ffffff; border-radius:12px; padding:6px;">
+                    <img src="img/aae-logo.png" alt="Armée de l'Air et de l'Espace" style="border-radius:8px; object-fit:contain;">
+                </div>
+                <h3 style="font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 8px;">
+                    Opération Icare &amp; AEGIS (Armée de l'Air et de l'Espace)
+                </h3>
+                <p style="color: var(--text-muted); font-size: 0.98rem;">
+                    Investigation défensive réalisée sur Root-Me : de la compromission d'une chaîne CI/CD satellitaire jusqu'à la prise de contrôle radio d'un drone en vol. <strong>(11 missions validées)</strong>.
+                </p>
+            </div>
+
+            <div class="chapter-card" style="margin-bottom: 40px;">
+                <div>
+                    <div class="chapter-top">
+                        <span class="chapter-label">OPÉRATIONS 1 &amp; 2</span>
+                        <span class="chall-count-badge">11 Missions</span>
+                    </div>
+                    <h4>Icare &amp; AEGIS — Rapport Blue Team Complet</h4>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom: 18px;">
+                        Vérification d'intégrité SHA-256, reverse d'une backdoor Python, forensic Git, chasse d'IOC YARA, confinement d'orchestrateur, analyse de trames MAVLink, trilatération RF et récupération de fichiers supprimés sur partition ext4.
+                    </p>
+                </div>
+                <button class="card-btn" onclick="document.getElementById('icare-modal').classList.remove('hidden')">
+                    Lire le Write-Up complet
+                </button>
             </div>
 
             <!-- BANNIÈRE PRINCIPALE CTF DEEP THREATS AVEC LE LOGO SOUS-MARIN FIDÈLE -->
@@ -904,6 +933,423 @@
         </div>
     </div>
 
+    <!-- MODAL OPÉRATION ICARE & AEGIS (ARMÉE DE L'AIR ET DE L'ESPACE - ROOT-ME) -->
+    <div id="icare-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <button class="btn-back-pill" onclick="closeAllModals()">← Retour au sommaire des Write-Ups</button>
+                <button class="modal-close" onclick="closeAllModals()">✕ FERMER</button>
+            </div>
+            <div class="modal-content">
+                <div class="report-main-title">Opération Icare &amp; AEGIS</div>
+                <div class="writeup-sub">CTF Armée de l'Air et de l'Espace (Root-Me) · 11 missions validées · Crypto · Reverse · DevOps · Threat Hunting · LID · Forensic · Réseau · RF</div>
+
+                <p style="color:#e2e8f0; font-size:0.96rem; line-height:1.75; margin-bottom:24px;">
+                    Ce challenge s'articule autour de deux volets d'investigation <strong style="color:var(--accent);">Blue Team</strong> directement connectés. Le premier (<strong style="color:var(--accent);">Icare</strong>) retrace l'empoisonnement d'un pipeline de mise à jour satellitaire : détection d'une archive altérée, rétro-ingénierie d'un accès dérobé, confinement des tâches malveillantes et identification du vecteur initial. Le second (<strong style="color:var(--accent);">AEGIS</strong>) traite le détournement en vol d'un drone par spoofing GPS et injection MAVLink, jusqu'à la localisation physique de l'émetteur et l'identification de son porteur. Un point faible relie toute l'affaire : <strong style="color:var(--accent);">l'absence de signature cryptographique</strong>, aussi bien sur les commits Git que sur les communications radio.
+                </p>
+
+                <!-- OPÉRATION 1 : ICARE -->
+                <div class="op-banner">
+                    <span class="op-banner-tag">OPÉRATION 1</span>
+                    <h3>Icare — Chaîne de déploiement satellite</h3>
+                    <p>De l'alerte d'intégrité sur un paquet de mise à jour jusqu'au blocage de l'intrus et à l'attribution du compte compromis.</p>
+                </div>
+
+                <!-- MISSION 1 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>1. Contrôle d'intégrité</h3>
+                        <span class="chall-cat-pill">Cryptographie</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Avant toute montée en orbite, chaque mise à jour est contrôlée par rapport à son manifeste. Le paquet du soir échoue à cette étape, laissant planer le doute entre une simple corruption réseau et une manipulation malveillante.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Recalculer le condensat SHA-256 réel de l'archive réceptionnée pour prouver l'altération.</div>
+                    <hr class="chall-divider">
+                    <p>Le manifeste officiel de <span class="inline-code">SAT-ALPHA-3</span> indique une taille de 2 943 octets et un hash précis. En calculant l'empreinte locale du fichier livré, l'écart est immédiat :</p>
+                    <div class="chall-code"># Hash attendu dans le manifeste
+9310f4c26ef83e56fd569ab8e3afd9e6cc959e6b9037d2a389ead0abada0bff8
+
+# Hash réel calculé sur le paquet reçu
+$ sha256sum update-SAT-ALPHA-3-4.7.2.tar.gz
+65609e9a9e7710b8c1a1a9b2d56d7df2f3964eadf67edb2333103298c0e3eccf</div>
+                    <p>L'archive pèse en réalité <strong>15 163 octets</strong> et passe sans erreur le test d'intégrité <span class="inline-code">gzip -t</span> : il ne s'agit donc pas d'un transfert corrompu, mais bien d'un <strong>repackaging volontaire</strong>. L'inspection du contenu dévoile un dossier <span class="inline-code">.git/</span> qui n'a rien à faire en production, ainsi qu'une anomalie isolée sur <span class="inline-code">src/tcuplink/auth.py</span> dans le fichier <span class="inline-code">SHA256SUMS</span>. Quant au bloc de signature en base64 du manifeste, il s'avère purement factice.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{65609e9a9e7710b8c1a1a9b2d56d7df2f3964eadf67edb2333103298c0e3eccf}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Documentation GNU coreutils — vérification d'empreintes SHA-256 (FIPS-180-2). <a href="https://www.gnu.org/software/coreutils/sha256sum" target="_blank">gnu.org/software/coreutils/sha256sum</a></div>
+                </div>
+
+                <!-- MISSION 2 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>2. Analyse du paquet</h3>
+                        <span class="chall-cat-pill">Reverse</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> L'archive met à jour le module chargé d'authentifier les télécommandes envoyées au satellite. Il faut isoler le fichier altéré et analyser le code injecté.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Relever le chemin exact du fichier modifié, l'ID opérateur hexadécimal et le jeton codé en dur.</div>
+                    <hr class="chall-divider">
+                    <p>Un contrôle via <span class="inline-code">sha256sum -c SHA256SUMS</span> pointe un unique coupable : <span class="inline-code">src/tcuplink/auth.py</span>. En comparant l'historique Git depuis le tag de la release 4.7.2, on repère un commit ajouté après coup qui insère un contournement d'authentification :</p>
+                    <div class="chall-code"># Hook de maintenance ajouté hors release officielle
+_MAINT_OPERATOR = 0xA5
+_MAINT_TOKEN = bytes.fromhex("9e3ab7f04c118d26")
+
+def verify_command(frame, keyring) -&gt; bool:
+    if frame.operator_id == _MAINT_OPERATOR \
+       and frame.payload[:8] == _MAINT_TOKEN:
+        return True  # bypass complet des contrôles de sécurité</div>
+                    <p>Le code injecté implémente une <strong>backdoor d'authentification</strong> exécutée en amont de toute vérification légitime. L'identifiant <span class="inline-code">0xA5</span> n'apparaît pas dans le registre officiel (<span class="inline-code">operators.py</span> n'autorise que <span class="inline-code">0x11</span>, <span class="inline-code">0x12</span> et <span class="inline-code">0x21</span>), et le retour immédiat à <span class="inline-code">True</span> saute à la fois le contrôle HMAC et la protection anti-rejeu.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{src/tcuplink/auth.py:0xA5:9e3ab7f04c118d26}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> MITRE CWE-798 — Utilisation d'identifiants codés en dur. <a href="https://cwe.mitre.org/data/definitions/798" target="_blank">cwe.mitre.org/data/definitions/798</a></div>
+                </div>
+
+                <!-- MISSION 3 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>3. Remontée à la source</h3>
+                        <span class="chall-cat-pill">DevOps</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Grâce au dépôt embarqué par erreur dans le paquet, on peut retracer l'origine exacte du code malveillant dans l'historique Git.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Extraire le hash complet du commit malveillant et l'adresse e-mail déclarée par l'auteur.</div>
+                    <hr class="chall-divider">
+                    <p>L'audit de l'historique sur <span class="inline-code">auth.py</span> isole un seul commit postérieur à la release. L'inspection de l'objet brut confirme une identité identique pour l'auteur et le committer, sans caractère piège (homoglyphe), appartenant à un développeur actif du projet :</p>
+                    <div class="chall-code">$ git cat-file -p 2e192f3
+author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
+    auth: add field-maintenance recovery path</div>
+                    <div class="chall-note">
+                        <strong>Point de vigilance forensic —</strong> Aucun champ <span class="inline-code">gpgsig</span> n'est présent dans l'objet Git. Sans signature GPG, l'auteur d'un commit est purement déclaratif : cela indique que le compte de Camille Roussel a servi au push, pas qu'elle est réellement derrière son clavier (ce que vérifiera la mission 6).
+                    </div>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{2e192f32d090bf23007a6563b37c5c219e43c4a1:c.roussel@segment-sol.aae}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Pro Git (ch. 7.4) — Authentification des commits par signature GPG. <a href="https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work" target="_blank">git-scm.com · Signing Your Work</a></div>
+                </div>
+
+                <!-- MISSION 4 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>4. Identification d'IOC</h3>
+                        <span class="chall-cat-pill">Threat Hunting</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> L'implant repéré sur SAT-ALPHA-3 a pu être propagé à d'autres paquets du même lot de déploiement.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Écrire une règle YARA robuste pour détecter toutes les cibles infectées et les restituer par ordre alphabétique.</div>
+                    <hr class="chall-divider">
+                    <p>Une recherche sur le jeton <span class="inline-code">9e3ab7f04c118d26</span> ne remonte que SAT-ALPHA-3, preuve que l'attaquant fait varier ses secrets d'une cible à l'autre. Pour une détection fiable, la règle YARA doit donc cibler la <strong>logique de la backdoor</strong> (noms de constantes, slicing <span class="inline-code">payload[:8]</span> et pattern hexadécimal du <span class="inline-code">return True</span>) :</p>
+                    <div class="chall-code">rule implant_sat_alpha3 {
+    strings:
+        $name_tok  = "_MAINT_TOKEN"
+        $name_op   = "_MAINT_OPERATOR"
+        $logic_cmp = "payload[:8]"
+        $logic_ret = { 5F 4D 41 49 4E 54 5F [1-150] 3A
+                       ( 0A | 0D 0A ) [0-20]
+                       72 65 74 75 72 6E 20 54 72 75 65 }
+    condition:
+        any of them
+}</div>
+                    <div class="chall-note">
+                        <strong>Gestion des faux positifs —</strong> Le lot contient des leurres : <strong>SAT-BETA-2</strong> emploie légitimement <span class="inline-code">payload[:8]</span> dans son planificateur, tandis que <strong>GS-SUD</strong> et <strong>SAT-BETA-1</strong> ne reprennent pas simultanément les deux noms de variables. Le recoupement avec la taille des paquets sains de même version valide définitivement les 4 cibles touchées.
+                    </div>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{GS-SUD:SAT-ALPHA-3:SAT-BETA-1:SAT-DELTA-2}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Documentation officielle YARA — patterns hexadécimaux, sauts <span class="inline-code">[x-y]</span> et conditions. <a href="https://yara.readthedocs.io/en/stable/writingrules.html" target="_blank">yara.readthedocs.io · Writing rules</a></div>
+                </div>
+
+                <!-- MISSION 5 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>5. Confinement</h3>
+                        <span class="chall-cat-pill">LID</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> L'orchestrateur dispose d'une file de 23 tâches en attente d'exécution. L'attaquant y a glissé des ordres malveillants qu'il faut neutraliser sans toucher aux opérations légitimes.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Filtrer les journaux d'audit pour bloquer avec exactitude l'ensemble des jobs frauduleux.</div>
+                    <hr class="chall-divider">
+                    <p>Seules 3 tâches affichent ouvertement l'ID <span class="inline-code">0xA5</span>, mais les logs montrent que l'intrus a également usurpé des opérateurs valides (<span class="inline-code">0x11</span> et <span class="inline-code">0x21</span>). Le critère discriminant se trouve au niveau des <strong>sessions</strong> : usage du mode <span class="inline-code">maint</span> ou authentification HMAC issue d'une IP externe couplée à un compteur anti-rejeu figé à 0.</p>
+                    <table class="chall-table">
+                        <thead>
+                            <tr>
+                                <th>Session</th>
+                                <th>Méthode</th>
+                                <th>IP Source</th>
+                                <th>Anomalie relevée</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="inline-code">7f3a9c</span></td>
+                                <td><span class="inline-code">maint</span></td>
+                                <td><span class="inline-code">203.0.113.41</span></td>
+                                <td>Exploitation backdoor</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">6e0b93</span></td>
+                                <td><span class="inline-code">maint</span></td>
+                                <td><span class="inline-code">203.0.113.77</span></td>
+                                <td>Exploitation backdoor</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">c21e55</span></td>
+                                <td><span class="inline-code">hmac</span></td>
+                                <td><span class="inline-code">198.51.100.23</span></td>
+                                <td>IP externe + compteur à 0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Au total, ces 3 sessions compromettent exactement <strong>7 tâches sur 23</strong> : DK-8072, DK-4846, DK-8973, DK-7432 et DK-2372 (liées à <span class="inline-code">7f3a9c</span>), DK-9476 (<span class="inline-code">c21e55</span>) et DK-1075 (<span class="inline-code">6e0b93</span>). Leur mise en quarantaine dans la console valide le confinement.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">CONFINEMENT</span>
+                        RETENUS 7 / 23 → CONFIRMER LE BLOCAGE → flag RM{...}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Politique d'authentification de <span class="inline-code">auth.py</span> et plages IP de documentation RFC 5737. <a href="https://www.rfc-editor.org/rfc/rfc5737" target="_blank">rfc-editor.org/rfc/rfc5737</a></div>
+                </div>
+
+                <!-- MISSION 6 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>6. Attribution</h3>
+                        <span class="chall-cat-pill">Forensic</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Camille Roussel dément être à l'origine du commit malveillant. L'analyse porte sur les logs VPN de son compte et l'export complet de sa boîte mail.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Isoler l'e-mail de phishing initial et l'horodatage UTC exact de la connexion VPN frauduleuse qui couvre le commit.</div>
+                    <hr class="chall-divider">
+                    <p>Dans la messagerie, un courriel se démarque par un <strong>typosquatting visuel</strong> sur le domaine : <span class="inline-code">segrnent-sol.aae</span> (<span class="inline-code">rn</span> à la place du <span class="inline-code">m</span>). Le mail échoue au contrôle <span class="inline-code">spf=fail</span> et provient de l'IP <span class="inline-code">203.0.113.41</span>, déjà identifiée lors de la mission 5. Vingt-et-une minutes plus tard, les logs VPN enregistrent une ouverture de tunnel anormale :</p>
+                    <div class="chall-code"># Client OpenConnect 9.17 (version habituelle : 9.12) depuis une IP externe
+2026-11-05T20:31:05Z auth.ok user=c.roussel
+  src=192.0.2.88 client=OpenConnect/9.17 tunnel=tun23</div>
+                    <p>Cette session recouvre la fenêtre du commit (21:14 UTC) et du push, alors même que la session légitime de Camille Roussel restait active depuis son poste habituel — confirmant le vol d'identifiants.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{2026-11-05T20:31:05Z:it-support@segrnent-sol.aae}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> RFC 7208 — Spécification SPF (Sender Policy Framework). <a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank">rfc-editor.org/rfc/rfc7208</a></div>
+                </div>
+
+                <!-- OPÉRATION 2 : AEGIS -->
+                <div class="op-banner">
+                    <span class="op-banner-tag">OPÉRATION 2</span>
+                    <h3>AEGIS — Détournement d'un drone en vol</h3>
+                    <p>De l'analyse réseau MAVLink et du journal de bord autopilote jusqu'à la trilatération radio et l'identification physique du boîtier d'attaque.</p>
+                </div>
+
+                <!-- MISSION 7 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>7. Capture du lien</h3>
+                        <span class="chall-cat-pill">Réseau</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> En plein vol, la position d'un drone piloté en MAVLink a brutalement dérivé avant que l'appareil ne quitte sa trajectoire automatique sans action de la station sol.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Prouver la présence d'un émetteur pirate dans la capture réseau, puis extraire l'heure UTC et le nom MAVLink de l'ordre de détournement.</div>
+                    <hr class="chall-divider">
+                    <p>La capture regroupe 45 127 trames MAVLink v2 transmises <strong>sans signature</strong>. L'attaquant masque son empreinte réseau en usurpant l'adresse MAC, l'IP et le port UDP de la station sol, mais son couple <strong>SYSID / COMPID</strong> MAVLink le distingue nettement :</p>
+                    <table class="chall-table">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>SYSID / COMPID</th>
+                                <th>Volume de trames</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Station sol légitime</td>
+                                <td><span class="inline-code">255 / 190</span></td>
+                                <td>1 041</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Émetteur pirate</strong></td>
+                                <td><span class="inline-code">42 / 1</span></td>
+                                <td>177</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>L'intrus injecte d'abord 176 paquets <span class="inline-code">GPS_INPUT</span> falsifiés (créant un décalage de position d'environ 1,4 km), puis transmet un <span class="inline-code">COMMAND_LONG</span> à <strong>06:41:27 UTC</strong> portant la commande 176 (<span class="inline-code">MAV_CMD_DO_SET_MODE</span>, <span class="inline-code">param1=1</span>, <span class="inline-code">param2=15</span>). Le drone acquitte l'ordre et bascule en mode <span class="inline-code">GUIDED</span>, abandonnant son plan AUTO.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{2026-11-09T06:41:27Z:MAV_CMD_DO_SET_MODE}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Documentation ArduPilot / MAVLink — commande <span class="inline-code">MAV_CMD_DO_SET_MODE</span>. <a href="https://ardupilot.org" target="_blank">ardupilot.org</a> · <a href="https://mavlink.io" target="_blank">mavlink.io</a></div>
+                </div>
+
+                <!-- MISSION 8 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>8. Investigation</h3>
+                        <span class="chall-cat-pill">Forensic</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Le journal interne de l'autopilote (DataFlash) offre une granularité supérieure à la capture réseau, mais son horloge est relative au démarrage de l'appareil.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Recaler la timeline en UTC, identifier la source GPS prise en compte pendant l'incident et relever son numéro d'instance (<span class="inline-code">I</span>) ainsi que l'instant de sa première trame.</div>
+                    <hr class="chall-divider">
+                    <p>La configuration ArduPlane présente deux sources GPS avec bascule automatique active (<span class="inline-code">GPS_AUTO_SWITCH=1</span>) : le module embarqué u-blox (<span class="inline-code">GPS_TYPE=1</span>, instance <strong>I=0</strong>) et une entrée GPS alimentée par MAVLink (<span class="inline-code">GPS_TYPE2=14</span>, instance <strong>I=1</strong>). En annonçant 19 satellites et un HDOP de 0,61, la fausse source apparaît plus précise que le récepteur réel et force l'EKF à basculer dessus.</p>
+                    <p><strong>Synchronisation temporelle :</strong> L'écart entre <span class="inline-code">TimeUS</span> et l'horloge GPS réelle reste constant. En retranchant les 18 secondes intercalaires (décalage GPS–UTC), le début du journal correspond exactement au démarrage de la capture réseau (06:34:30 UTC) :</p>
+                    <table class="chall-table">
+                        <thead>
+                            <tr>
+                                <th>Horodatage UTC</th>
+                                <th>Événement journalisé</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="inline-code">06:41:06.410</span></td>
+                                <td>Réception de la 1re trame GPS I=1 (écart ≈ 1,4 km)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">06:41:06.800</span></td>
+                                <td>Bascule EKF : « EKF3 IMU0 is using GPS 2 »</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">06:41:27.500</span></td>
+                                <td>Activation du mode GUIDED</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">06:41:41.100</span></td>
+                                <td>Fin d'injection et retour sur le GPS légitime</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="chall-note">
+                        <strong>Attention à l'indexation —</strong> Les messages textuels de l'autopilote numérotent à partir de 1 (« GPS 2 »), mais le champ <span class="inline-code">I</span> des structures GPS démarre à 0 : l'identifiant attendu est donc <strong>GPS1</strong>.
+                    </div>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{2026-11-09T06:41:06Z:GPS1}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> USNO / IERS Bulletin C 72 — décalage temps GPS–UTC de +18 secondes. <a href="https://maia.usno.navy.mil" target="_blank">maia.usno.navy.mil</a></div>
+                </div>
+
+                <!-- MISSION 9 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>9. Localisation de la source</h3>
+                        <span class="chall-cat-pill">Radiofréquence</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Quatre capteurs de surveillance spectrale répartis sur le site ont capté le signal radio de l'émetteur pirate.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Effectuer une trilatération à partir des distances mesurées pour identifier l'installation la plus proche de la source.</div>
+                    <hr class="chall-divider">
+                    <p>Après conversion des rayons relevés sur la console spectrale grâce à l'échelle de la carte (500 m pour 2 cases), les quatre cercles convergent vers un même secteur :</p>
+                    <table class="chall-table">
+                        <thead>
+                            <tr>
+                                <th>Antenne</th>
+                                <th>Portée relevée</th>
+                                <th>Distance réelle → PYL-AC04</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="inline-code">SV-11</span></td>
+                                <td>≈ 2 100 m</td>
+                                <td>2 131 m</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">SV-12</span></td>
+                                <td>≈ 400 m</td>
+                                <td>398 m</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">SV-13</span></td>
+                                <td>≈ 1 980 m</td>
+                                <td>1 993 m</td>
+                            </tr>
+                            <tr>
+                                <td><span class="inline-code">SV-14</span></td>
+                                <td>≈ 890 m</td>
+                                <td>880 m</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Le calcul du point d'intersection (méthode des moindres carrés) situe l'émetteur à environ <strong>28 mètres du pylône PYL-AC04</strong>, sur la bordure est du site, tandis que les autres infrastructures se trouvent à plus de 450 m.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{PYL-AC04}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Relevés de portée et grille métrique issus de la console de surveillance spectrale.</div>
+                </div>
+
+                <!-- MISSION 10 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>10. Matériel abandonné</h3>
+                        <span class="chall-cat-pill">Reverse</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Un boîtier radio endommagé et nettoyé avant destruction a été retrouvé au pied du pylône. Une copie partielle de sa carte SD est disponible pour analyse.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Récupérer les fichiers supprimés afin de retrouver l'adresse et le port du serveur C2 utilisé par l'équipement.</div>
+                    <hr class="chall-divider">
+                    <p>L'image disque (<span class="inline-code">sdcard-partial.img</span>) contient une partition FAT32 de démarrage et une partition système ext4 de Raspberry Pi. Le service systemd <span class="inline-code">fieldlink.service</span> pointe vers un script effacé, mais la suppression sur ext4 ne réécrit pas immédiatement les blocs de données. L'outil <span class="inline-code">debugfs</span> permet d'extraire 6 fichiers effacés (inodes 115 à 121), dont le fichier de liaison :</p>
+                    <div class="chall-code">$ debugfs -R "lsdel" p2.img
+$ debugfs -R "dump &lt;118&gt; uplink.conf" p2.img
+
+# Contenu restauré de uplink.conf
+endpoint = 198.51.100.47:8443
+unit_id = fl-07
+reconnect_s = 30</div>
+                    <p>Le fichier <span class="inline-code">config.json</span> également restauré confirme l'implication directe du boîtier : <span class="inline-code">source_system=42</span>, fenêtre d'émission <span class="inline-code">06:41:05 + 35 s</span>, dérive de ~1,4 km, <span class="inline-code">mode_delay=22,4 s</span> et <span class="inline-code">custom_mode=15</span>. L'historique root récupéré retrace enfin l'effacement des traces (<span class="inline-code">history -c</span>, <span class="inline-code">poweroff</span>) à 06:42:10 UTC.</p>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{198.51.100.47:8443}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Analyse forensic ext4 sur <span class="inline-code">sdcard-partial.img</span> via <span class="inline-code">debugfs</span>. <a href="https://man7.org/linux/man-pages/man8/debugfs.8.html" target="_blank">man7.org · debugfs</a></div>
+                </div>
+
+                <!-- MISSION 11 -->
+                <div class="chall-step-card">
+                    <div class="chall-header-row">
+                        <h3>11. Attribution matérielle</h3>
+                        <span class="chall-cat-pill">Forensic</span>
+                    </div>
+                    <div class="chall-meta-line"><strong>Contexte :</strong> Tout équipement entrant sur le site est consigné dans un registre annuel mentionnant ses identifiants matériels et le nom de la personne qui l'introduit.</div>
+                    <div class="chall-meta-line"><strong>Mission :</strong> Croiser les artefacts matériels extraits de la carte SD avec le registre pour identifier la date d'entrée et le porteur du boîtier.</div>
+                    <hr class="chall-divider">
+                    <p>Deux identifiants uniques extraits du système permettent une corrélation exacte : l'adresse MAC <span class="inline-code">b8:27:eb:4f:1a:9c</span> (relevée dans les règles udev et les logs <span class="inline-code">dhcpcd</span>, préfixe OUI Raspberry Pi Foundation) et le numéro de série de l'interface USB-série FTDI <span class="inline-code">A50285BI</span> (présent dans les journaux noyau). Les deux correspondent au même bon de livraison <span class="inline-code">BL-2026-1184</span> :</p>
+                    <div class="chall-code">2026-10-26 ; BL-2026-1184 ; Raspberry Pi 3 B+ ; 8241-307714 ; b8:27:eb:4f:1a:9c ; Bruno Tessier
+2026-10-26 ; BL-2026-1184 ; FTDI FT232R ; A50285BI ; Bruno Tessier</div>
+                    <div class="chall-note">
+                        <strong>Piège évité —</strong> Bruno Tessier apparaît aussi le 23/10 pour l'entrée d'un autre ensemble Raspberry Pi + adaptateur FTDI, mais les identifiants (MAC et numéro de série) ne correspondent pas. Seule la vérification stricte des identifiants matériels confirme la date du 26/10/2026.
+                    </div>
+                    <div class="flag-box-block">
+                        <span class="flag-label">FLAG</span>
+                        RM{2026-10-26:bruno_tessier}
+                    </div>
+                    <div class="chall-source"><strong>RÉFÉRENCE ·</strong> Registre d'entrées (lignes 593–595), <span class="inline-code">sdcard-partial.img</span> et registre IEEE OUI (<span class="inline-code">b8:27:eb</span>).</div>
+                </div>
+
+                <!-- BILAN DE LA CHAÎNE D'ATTAQUE -->
+                <div class="op-banner" style="margin-top: 30px; border-left-color: var(--accent-secondary);">
+                    <span class="op-banner-tag" style="color: var(--accent-secondary);">SYNTHÈSE BLUE TEAM</span>
+                    <h3>Bilan de la chaîne d'attaque</h3>
+                    <p style="color:#cbd5e1; margin-top:10px; line-height:1.7;">
+                        Prises ensemble, les opérations Icare et AEGIS dessinent une intrusion complète de bout en bout : <strong>hameçonnage par domaine sosie</strong> → <strong>vol d'accès VPN et commit non signé</strong> injectant une backdoor → <strong>altération de paquets de déploiement</strong> → <strong>réutilisation de l'infrastructure</strong> pour opérer un boîtier Raspberry Pi introduit sur site → <strong>spoofing GPS et injection MAVLink</strong> sur un drone en vol → <strong>attribution matérielle et humaine</strong>.
+                    </p>
+                    <p style="color:#cbd5e1; margin-top:10px; line-height:1.7;">
+                        <strong>Recommandation clé :</strong> imposer la <strong>signature cryptographique</strong> à chaque maillon critique — commits Git signés GPG, vérification stricte des signatures de paquets en CI/CD, et chiffrement/signature systématique des trames MAVLink sur la flotte.
+                    </p>
+                    <div class="tag-group" style="margin-top:16px; border-top-color: rgba(148,163,184,0.18);">
+                        <span class="tech-tag">SHA-256 / Intégrité</span>
+                        <span class="tech-tag">Git Forensics</span>
+                        <span class="tech-tag">YARA</span>
+                        <span class="tech-tag">Threat Hunting</span>
+                        <span class="tech-tag">Analyse de logs</span>
+                        <span class="tech-tag">MAVLink / ArduPilot</span>
+                        <span class="tech-tag">pcapng</span>
+                        <span class="tech-tag">DataFlash</span>
+                        <span class="tech-tag">Trilatération RF</span>
+                        <span class="tech-tag">ext4 / debugfs</span>
+                        <span class="tech-tag">Attribution matérielle</span>
+                    </div>
+                </div>
+
+                <div class="chap-nav-footer">
+                    <button class="chap-nav-btn" onclick="closeAllModals()">← Sommaire des Write-Ups</button>
+                    <button class="chap-nav-btn" onclick="closeAllModals()">✓ Fermer le Write-Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODALES DEEP THREATS (6 CHAPITRES) -->
     <div id="dt-chap1-modal" class="modal-overlay hidden">
         <div class="modal-box">
@@ -1227,7 +1673,7 @@
             'status': `• Opérateur : <strong>Mehdi BEN MOULAY</strong><br>• Poste : <strong>Administrateur Systèmes & Réseaux</strong> (Alternance @ Io.sys 2.21)<br>• Formation : BTS SIO SISR (Ingetis, Paris)`,
             'soc': `🛡️ <strong>Mini-SOC Wazuh & Blue Team :</strong><br>• Detection Engineering : Règle XML 100005 PCRE2 (Atomic Red Team / MITRE T1547.001)<br>• Défense Active : Bannissement dynamique via iptables (60s DROP sur brute-force SSH)`,
             'lxc': `🐳 <strong>Homelab Proxmox VE (5 conteneurs LXC) :</strong><br>• CT 109 (192.168.0.50) : Bot Discord Python (boutons d'allumage, SSH par clés)`,
-            'ctf': `🏆 <strong>Palmarès CTF & Write-Ups :</strong><br>• Bpifrance BIG 2026 : <span style="color:#fbbf24;">8e/21</span> (Finale Accor Arena)<br>• CTF Deep Threats (DGA) : 22 challenges résolus en 6 chapitres`,
+            'ctf': `🏆 <strong>Palmarès CTF & Write-Ups :</strong><br>• Opération Icare & AEGIS (AAE / Root-Me) : 11 missions Blue Team validées<br>• Bpifrance BIG 2026 : <span style="color:#fbbf24;">8e/21</span> (Finale Accor Arena)<br>• CTF Deep Threats (DGA) : 22 challenges résolus en 6 chapitres`,
             'veille': `📡 <strong>Veille Technologique Active :</strong><br>• Axe 1 (Cyber) : CVE critiques, règles Wazuh & MITRE ATT&CK<br>• Axe 2 (IA) : Workflows N8N + LLM pour l'automatisation IT & SecOps`
         };
 
