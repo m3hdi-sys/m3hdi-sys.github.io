@@ -961,8 +961,8 @@
                         <h3>1. Contrôle d'intégrité</h3>
                         <span class="chall-cat-pill">Cryptographie</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Avant toute montée en orbite, chaque mise à jour est contrôlée par rapport à son manifeste. Le paquet du soir échoue à cette étape, laissant planer le doute entre une simple corruption réseau et une manipulation malveillante.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Recalculer le condensat SHA-256 réel de l'archive réceptionnée pour prouver l'altération.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> La chaîne de déploiement vérifie qu'un paquet correspond à ce qui a été signalé avant son envoi en orbite. Sur le paquet du soir, la vérification échoue à la signature — un transfert défectueux produirait le même symptôme.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Calculer l'empreinte réelle du paquet livré et confirmer l'écart avec le manifeste signé.</div>
                     <hr class="chall-divider">
                     <p>Le manifeste officiel de <span class="inline-code">SAT-ALPHA-3</span> indique une taille de 2 943 octets et un hash précis. En calculant l'empreinte locale du fichier livré, l'écart est immédiat :</p>
                     <div class="chall-code"># Hash attendu dans le manifeste
@@ -985,8 +985,8 @@ $ sha256sum update-SAT-ALPHA-3-4.7.2.tar.gz
                         <h3>2. Analyse du paquet</h3>
                         <span class="chall-cat-pill">Reverse</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> L'archive met à jour le module chargé d'authentifier les télécommandes envoyées au satellite. Il faut isoler le fichier altéré et analyser le code injecté.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Relever le chemin exact du fichier modifié, l'ID opérateur hexadécimal et le jeton codé en dur.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Ce paquet met à jour le service qui authentifie les ordres des opérateurs avant leur envoi au satellite. Comparer ses fichiers à ce qui a été signé, trouver celui qui a été modifié, lire ce qui y a été ajouté.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Identifier le fichier modifié (chemin SHA256SUMS), relever l'identifiant d'opérateur en hexadécimal et le jeton codés en dur.</div>
                     <hr class="chall-divider">
                     <p>Un contrôle via <span class="inline-code">sha256sum -c SHA256SUMS</span> pointe un unique coupable : <span class="inline-code">src/tcuplink/auth.py</span>. En comparant l'historique Git depuis le tag de la release 4.7.2, on repère un commit ajouté après coup qui insère un contournement d'authentification :</p>
                     <div class="chall-code"># Hook de maintenance ajouté hors release officielle
@@ -1011,8 +1011,8 @@ def verify_command(frame, keyring) -&gt; bool:
                         <h3>3. Remontée à la source</h3>
                         <span class="chall-cat-pill">DevOps</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Grâce au dépôt embarqué par erreur dans le paquet, on peut retracer l'origine exacte du code malveillant dans l'historique Git.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Extraire le hash complet du commit malveillant et l'adresse e-mail déclarée par l'auteur.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Identifier le commit qui a introduit la porte dérobée et l'identité sous laquelle il a été poussé.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Retrouver le commit et l'adresse e-mail de son auteur.</div>
                     <hr class="chall-divider">
                     <p>L'audit de l'historique sur <span class="inline-code">auth.py</span> isole un seul commit postérieur à la release. L'inspection de l'objet brut confirme une identité identique pour l'auteur et le committer, sans caractère piège (homoglyphe), appartenant à un développeur actif du projet :</p>
                     <div class="chall-code">$ git cat-file -p 2e192f3
@@ -1034,8 +1034,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>4. Identification d'IOC</h3>
                         <span class="chall-cat-pill">Threat Hunting</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> L'implant repéré sur SAT-ALPHA-3 a pu être propagé à d'autres paquets du même lot de déploiement.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Écrire une règle YARA robuste pour détecter toutes les cibles infectées et les restituer par ordre alphabétique.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Via un scanner YARA, identifier tous les paquets du lot porteurs de l'implant SAT-ALPHA-3 et lister leurs cibles.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Donner les cibles porteuses de l'implant, triées alphabétiquement.</div>
                     <hr class="chall-divider">
                     <p>Une recherche sur le jeton <span class="inline-code">9e3ab7f04c118d26</span> ne remonte que SAT-ALPHA-3, preuve que l'attaquant fait varier ses secrets d'une cible à l'autre. Pour une détection fiable, la règle YARA doit donc cibler la <strong>logique de la backdoor</strong> (noms de constantes, slicing <span class="inline-code">payload[:8]</span> et pattern hexadécimal du <span class="inline-code">return True</span>) :</p>
                     <div class="chall-code">rule implant_sat_alpha3 {
@@ -1065,8 +1065,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>5. Confinement</h3>
                         <span class="chall-cat-pill">LID</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> L'orchestrateur dispose d'une file de 23 tâches en attente d'exécution. L'attaquant y a glissé des ordres malveillants qu'il faut neutraliser sans toucher aux opérations légitimes.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Filtrer les journaux d'audit pour bloquer avec exactitude l'ensemble des jobs frauduleux.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Identifier les tâches mises en file par l'intrus sur l'orchestrateur et les bloquer toutes. Le bon blocage donne le flag.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Bloquer exactement les tâches frauduleuses, sans oubli ni blocage d'une tâche légitime.</div>
                     <hr class="chall-divider">
                     <p>Seules 3 tâches affichent ouvertement l'ID <span class="inline-code">0xA5</span>, mais les logs montrent que l'intrus a également usurpé des opérateurs valides (<span class="inline-code">0x11</span> et <span class="inline-code">0x21</span>). Le critère discriminant se trouve au niveau des <strong>sessions</strong> : usage du mode <span class="inline-code">maint</span> ou authentification HMAC issue d'une IP externe couplée à un compteur anti-rejeu figé à 0.</p>
                     <table class="chall-table">
@@ -1113,8 +1113,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>6. Attribution</h3>
                         <span class="chall-cat-pill">Forensic</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Camille Roussel dément être à l'origine du commit malveillant. L'analyse porte sur les logs VPN de son compte et l'export complet de sa boîte mail.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Isoler l'e-mail de phishing initial et l'horodatage UTC exact de la connexion VPN frauduleuse qui couvre le commit.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Camille Roussel affirme ne jamais avoir écrit ce commit. Le journal VPN filtré sur son compte et l'export complet de sa messagerie sont remis. Une connexion suit de près un message d'hameçonnage : c'est elle qui couvre le commit.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Donner l'heure UTC de la connexion VPN frauduleuse et l'adresse de l'expéditeur du phishing.</div>
                     <hr class="chall-divider">
                     <p>Dans la messagerie, un courriel se démarque par un <strong>typosquatting visuel</strong> sur le domaine : <span class="inline-code">segrnent-sol.aae</span> (<span class="inline-code">rn</span> à la place du <span class="inline-code">m</span>). Le mail échoue au contrôle <span class="inline-code">spf=fail</span> et provient de l'IP <span class="inline-code">203.0.113.41</span>, déjà identifiée lors de la mission 5. Vingt-et-une minutes plus tard, les logs VPN enregistrent une ouverture de tunnel anormale :</p>
                     <div class="chall-code"># Client OpenConnect 9.17 (version habituelle : 9.12) depuis une IP externe
@@ -1141,8 +1141,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>7. Capture du lien</h3>
                         <span class="chall-cat-pill">Réseau</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> En plein vol, la position d'un drone piloté en MAVLink a brutalement dérivé avant que l'appareil ne quitte sa trajectoire automatique sans action de la station sol.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Prouver la présence d'un émetteur pirate dans la capture réseau, puis extraire l'heure UTC et le nom MAVLink de l'ordre de détournement.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> La position du drone a sauté, puis l'appareil a abandonné son plan de vol sans ordre de l'opérateur. Tout le trafic radio reçu depuis le décollage a été enregistré. La flotte pilote en MAVLink.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Déterminer si un autre émetteur s'est adressé à l'appareil, l'instant UTC de réception de l'ordre et le nom MAVLink de la commande.</div>
                     <hr class="chall-divider">
                     <p>La capture regroupe 45 127 trames MAVLink v2 transmises <strong>sans signature</strong>. L'attaquant masque son empreinte réseau en usurpant l'adresse MAC, l'IP et le port UDP de la station sol, mais son couple <strong>SYSID / COMPID</strong> MAVLink le distingue nettement :</p>
                     <table class="chall-table">
@@ -1180,8 +1180,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>8. Investigation</h3>
                         <span class="chall-cat-pill">Forensic</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Le journal interne de l'autopilote (DataFlash) offre une granularité supérieure à la capture réseau, mais son horloge est relative au démarrage de l'appareil.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Recaler la timeline en UTC, identifier la source GPS prise en compte pendant l'incident et relever son numéro d'instance (<span class="inline-code">I</span>) ainsi que l'instant de sa première trame.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> L'appareil tient son propre journal de bord (autopilote), plus fin que la liaison. Son horloge compte le temps depuis le démarrage — à recaler en UTC.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Identifier la source de position suivie en plein vol, l'instant UTC de sa première trame et son numéro d'instance dans le champ I des messages GPS.</div>
                     <hr class="chall-divider">
                     <p>La configuration ArduPlane présente deux sources GPS avec bascule automatique active (<span class="inline-code">GPS_AUTO_SWITCH=1</span>) : le module embarqué u-blox (<span class="inline-code">GPS_TYPE=1</span>, instance <strong>I=0</strong>) et une entrée GPS alimentée par MAVLink (<span class="inline-code">GPS_TYPE2=14</span>, instance <strong>I=1</strong>). En annonçant 19 satellites et un HDOP de 0,61, la fausse source apparaît plus précise que le récepteur réel et force l'EKF à basculer dessus.</p>
                     <p><strong>Synchronisation temporelle :</strong> L'écart entre <span class="inline-code">TimeUS</span> et l'horloge GPS réelle reste constant. En retranchant les 18 secondes intercalaires (décalage GPS–UTC), le début du journal correspond exactement au démarrage de la capture réseau (06:34:30 UTC) :</p>
@@ -1227,8 +1227,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>9. Localisation de la source</h3>
                         <span class="chall-cat-pill">Radiofréquence</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Quatre capteurs de surveillance spectrale répartis sur le site ont capté le signal radio de l'émetteur pirate.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Effectuer une trilatération à partir des distances mesurées pour identifier l'installation la plus proche de la source.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Quatre antennes de surveillance spectrale couvrent l'emprise et ont toutes entendu l'émission.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Croiser les portées des quatre antennes et donner la désignation de l'installation à l'intersection.</div>
                     <hr class="chall-divider">
                     <p>Après conversion des rayons relevés sur la console spectrale grâce à l'échelle de la carte (500 m pour 2 cases), les quatre cercles convergent vers un même secteur :</p>
                     <table class="chall-table">
@@ -1276,8 +1276,8 @@ author Camille Roussel &lt;c.roussel@segment-sol.aae&gt; ...
                         <h3>10. Matériel abandonné</h3>
                         <span class="chall-cat-pill">Reverse</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Un boîtier radio endommagé et nettoyé avant destruction a été retrouvé au pied du pylône. Une copie partielle de sa carte SD est disponible pour analyse.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Récupérer les fichiers supprimés afin de retrouver l'adresse et le port du serveur C2 utilisé par l'équipement.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Un boîtier avec carte radio et antenne filaire a été trouvé au pied du pylône. Partiellement fondu, « nettoyé » avant sabotage, mais le début de la carte mémoire a été copié.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Retrouver le point de contrôle vers lequel le boîtier ouvrait sa liaison, sous la forme adresse:port.</div>
                     <hr class="chall-divider">
                     <p>L'image disque (<span class="inline-code">sdcard-partial.img</span>) contient une partition FAT32 de démarrage et une partition système ext4 de Raspberry Pi. Le service systemd <span class="inline-code">fieldlink.service</span> pointe vers un script effacé, mais la suppression sur ext4 ne réécrit pas immédiatement les blocs de données. L'outil <span class="inline-code">debugfs</span> permet d'extraire 6 fichiers effacés (inodes 115 à 121), dont le fichier de liaison :</p>
                     <div class="chall-code">$ debugfs -R "lsdel" p2.img
@@ -1298,11 +1298,11 @@ reconnect_s = 30</div>
                 <!-- MISSION 11 -->
                 <div class="chall-step-card">
                     <div class="chall-header-row">
-                        <h3>11. Attribution matérielle</h3>
+                        <h3>11. Attribution</h3>
                         <span class="chall-cat-pill">Forensic</span>
                     </div>
-                    <div class="chall-meta-line"><strong>Contexte :</strong> Tout équipement entrant sur le site est consigné dans un registre annuel mentionnant ses identifiants matériels et le nom de la personne qui l'introduit.</div>
-                    <div class="chall-meta-line"><strong>Mission :</strong> Croiser les artefacts matériels extraits de la carte SD avec le registre pour identifier la date d'entrée et le porteur du boîtier.</div>
+                    <div class="chall-meta-line"><strong>Énoncé :</strong> Le matériel entrant sur l'emprise est enregistré à l'arrivée, avec son étiquette et le nom de celui qui l'apporte. Le registre de l'année est transmis.</div>
+                    <div class="chall-meta-line"><strong>Objectif :</strong> Relever la date d'entrée du boîtier et le nom de celui qui l'a apporté.</div>
                     <hr class="chall-divider">
                     <p>Deux identifiants uniques extraits du système permettent une corrélation exacte : l'adresse MAC <span class="inline-code">b8:27:eb:4f:1a:9c</span> (relevée dans les règles udev et les logs <span class="inline-code">dhcpcd</span>, préfixe OUI Raspberry Pi Foundation) et le numéro de série de l'interface USB-série FTDI <span class="inline-code">A50285BI</span> (présent dans les journaux noyau). Les deux correspondent au même bon de livraison <span class="inline-code">BL-2026-1184</span> :</p>
                     <div class="chall-code">2026-10-26 ; BL-2026-1184 ; Raspberry Pi 3 B+ ; 8241-307714 ; b8:27:eb:4f:1a:9c ; Bruno Tessier
