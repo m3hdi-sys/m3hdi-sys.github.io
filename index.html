@@ -1576,13 +1576,88 @@ reconnect_s = 30</div>
             </div>
             <div class="modal-content">
                 <div class="report-main-title">Déploiement d'un VPN Site-to-Site IPsec (Cisco)</div>
-                <div class="report-Binome">Infrastructure Réseau & Interconnexion Sécurisée</div>
-                <div class="objective-callout">
-                    <strong>OBJECTIF :</strong> Interconnecter deux réseaux locaux distants (LAN A <code>192.168.1.0/24</code> et LAN C <code>192.168.3.0/24</code>) de manière sécurisée via un tunnel VPN Site-to-Site IPsec traversant un réseau WAN non sécurisé.
+                <div class="report-Binome">Infrastructure Réseau &amp; Interconnexion Sécurisée • Cisco Packet Tracer</div>
+
+                <div class="report-tags">
+                    <span class="tech-tag">Cisco IOS (1941)</span>
+                    <span class="tech-tag">VPN IPsec Site-to-Site</span>
+                    <span class="tech-tag">IKE / ISAKMP</span>
+                    <span class="tech-tag">Routage OSPF</span>
+                    <span class="tech-tag">HWIC-2T</span>
                 </div>
+
+                <div class="objective-callout">
+                    <strong>OBJECTIF :</strong> Interconnecter deux réseaux locaux distants (LAN A <span class="inline-code">192.168.1.0/24</span> et LAN C <span class="inline-code">192.168.3.0/24</span>) de manière chiffrée via un tunnel VPN Site-to-Site IPsec traversant un réseau WAN (R1 — R2 — R3).
+                </div>
+
                 <div class="doc-section">
-                    <h3>1. Infrastructure, Module HWIC-2T et Plan d'adressage</h3>
-                    <div class="doc-img-wrapper"><img src="img/1.png" class="doc-img" onclick="openLightbox(this.src)"><p class="img-caption">Capture 1</p></div>
+                    <h3>1. Architecture physique, Module HWIC-2T &amp; Licence securityk9</h3>
+                    <p>Mise en place de la topologie sous Cisco Packet Tracer avec trois routeurs <strong>Cisco 1941</strong> (R1, R2, R3). Chaque routeur est équipé d'un module série <span class="inline-code">HWIC-2T</span> pour les liaisons WAN, puis la licence cryptographique <span class="inline-code">securityk9</span> est activée sur R1 et R3 afin de débloquer les commandes IPsec.</p>
+                    <div class="doc-code-green">R1(config)# license boot module c1900 technology-package securityk9
+R1(config)# end
+R1# copy running-config startup-config
+R1# reload</div>
+                    <div class="doc-img-wrapper">
+                        <img src="img/1.png" class="doc-img" alt="Topologie et ajout du module HWIC-2T" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 1 — Topologie réseau et ajout physique du module série HWIC-2T sur les routeurs Cisco 1941.</p>
+                    </div>
+                    <div class="doc-img-wrapper">
+                        <img src="img/2.png" class="doc-img" alt="Activation de la licence securityk9" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 2 — Activation et vérification du package de sécurité securityk9 (show version).</p>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <h3>2. Plan d'adressage IP &amp; Configuration des interfaces (R1, R2, R3)</h3>
+                    <p>Attribution des adresses IP statiques sur les postes clients (PC-A sur le LAN A et PC-C sur le LAN C) ainsi que sur les interfaces GigabitEthernet et Serial des trois routeurs, suivie de la mise en place du routage dynamique <strong>OSPF</strong> (aire 0) pour assurer la connectivité de bout en bout sur le WAN.</p>
+                    <div class="doc-img-wrapper">
+                        <img src="img/3.png" class="doc-img" alt="Configuration IP des postes clients" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 3 — Configuration de l'adressage IP et des passerelles par défaut sur les postes LAN A et LAN C.</p>
+                    </div>
+                    <div class="doc-img-wrapper">
+                        <img src="img/4.png" class="doc-img" alt="Interfaces routeur R1" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 4 — Vérification des interfaces et du routage sur le routeur R1 (LAN A).</p>
+                    </div>
+                    <div class="doc-img-wrapper">
+                        <img src="img/5.png" class="doc-img" alt="Interfaces routeur R2" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 5 — Vérification des interfaces WAN sur le routeur intermédiaire R2.</p>
+                    </div>
+                    <div class="doc-img-wrapper">
+                        <img src="img/6.png" class="doc-img" alt="Interfaces routeur R3" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 6 — Vérification des interfaces et du routage sur le routeur R3 (LAN C).</p>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <h3>3. Configuration du tunnel VPN IPsec (Phase 1 IKE/ISAKMP &amp; Phase 2 IPsec)</h3>
+                    <p>Définition du trafic intéressant via une ACL étendue (<span class="inline-code">access-list 110</span>), configuration de la politique ISAKMP (chiffrement AES, authentification par clé pré-partagée, groupe Diffie-Hellman), création du transform-set IPsec et application de la <span class="inline-code">crypto map</span> sur l'interface WAN sortante de R1 et R3.</p>
+                    <div class="doc-code-green">! Phase 1 : Politique IKE / ISAKMP
+crypto isakmp policy 10
+ encryption aes
+ authentication pre-share
+ group 2
+crypto isakmp key VPN_SECRET_KEY address 10.2.2.2
+
+! Phase 2 : Transform-set &amp; Crypto Map
+access-list 110 permit ip 192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 10.2.2.2
+ set transform-set VPN-SET
+ match address 110</div>
+                    <div class="doc-img-wrapper">
+                        <img src="img/7.png" class="doc-img" alt="Configuration IPsec et test de connectivité" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 7 — Déploiement de la crypto map et déclenchement du tunnel via requêtes ICMP.</p>
+                    </div>
+                </div>
+
+                <div class="doc-section" style="margin-bottom: 10px;">
+                    <h3>4. Validation du chiffrement &amp; Analyse de trafic</h3>
+                    <p>Vérification de l'état des associations de sécurité (SA) avec <span class="inline-code">show crypto ipsec sa</span> : les compteurs <span class="inline-code">#pkts encaps</span>, <span class="inline-code">#pkts encrypt</span>, <span class="inline-code">#pkts decaps</span> et <span class="inline-code">#pkts decrypt</span> s'incrémentent à chaque ping entre le LAN A et le LAN C, confirmant le chiffrement effectif du trafic sur le WAN.</p>
+                    <div class="doc-img-wrapper">
+                        <img src="img/8.png" class="doc-img" alt="Validation show crypto ipsec sa" onclick="openLightbox(this.src)">
+                        <p class="img-caption">Capture 8 — Validation finale du tunnel IPsec : paquets encapsulés et décapsulés (show crypto ipsec sa).</p>
+                    </div>
                 </div>
             </div>
         </div>
