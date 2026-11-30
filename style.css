@@ -474,6 +474,42 @@ section:last-of-type { border-bottom: none; }
     background: linear-gradient(90deg, var(--border-hover), transparent);
 }
 
+/* --- ENCADRÉ PROBLÉMATIQUE DE VEILLE --- */
+.veille-problematique {
+    background: linear-gradient(135deg, rgba(13, 22, 44, 0.9), rgba(20, 16, 44, 0.9));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 26px 30px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(56, 189, 248, 0.1);
+}
+
+.veille-prob-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.veille-prob-quote {
+    font-size: clamp(1.08rem, 1.8vw, 1.3rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.veille-prob-sub {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+}
+
 /* --- GRILLES & CARTES --- */
 .grid-3 {
     display: grid;
@@ -970,7 +1006,6 @@ section:last-of-type { border-bottom: none; }
     transition: transform 0.35s ease;
 }
 
-/* Masque la barre de défilement native du lecteur PDF intégré et centre l'attestation */
 .cert-thumb embed,
 .cert-thumb iframe {
     width: calc(100% + 22px) !important;
