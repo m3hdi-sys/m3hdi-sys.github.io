@@ -708,6 +708,104 @@
                     </div>
                 </div>
             </div>
+
+            <!-- SOUS-SECTION : ARTICLES DE VEILLE SÉLECTIONNÉS (2026) -->
+            <h4 style="color:var(--text-muted); margin-top: 42px; margin-bottom: 18px; font-size: 1.05rem;">
+                📰 Articles de Veille Sélectionnés (2026) — Sources &amp; Synthèses pour l'oral E5
+            </h4>
+
+            <div class="grid-2">
+                <!-- ARTICLE 1 : ANSSI / CERT-FR -->
+                <div class="card">
+                    <div>
+                        <div class="card-top-meta">
+                            <span class="pill pill-green">Axe 1 • ANSSI / CERT-FR</span>
+                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">11/03/2026</span>
+                        </div>
+                        <h4>Panorama de la cybermenace 2025 (CERTFR-2026-CTI-002)</h4>
+                        <p>Le rapport annuel de l'ANSSI met en évidence une explosion du volume de failles avec près de <strong>50 000 vulnérabilités publiées en 2025</strong>, confirmant les failles logicielles comme vecteur d'entrée majeur. Il souligne également l'entrée en vigueur au 11 septembre 2026 de l'obligation de signalement aux CSIRT nationaux des vulnérabilités activement exploitées, imposant une réactivité accrue aux équipes IT.</p>
+                    </div>
+                    <div>
+                        <div class="tag-group">
+                            <span class="tech-tag">ANSSI / CERT-FR</span>
+                            <span class="tech-tag">50 000 CVE</span>
+                            <span class="tech-tag">Conformité CSIRT</span>
+                        </div>
+                        <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" target="_blank" class="card-btn">
+                            🔗 Consulter la fiche officielle (CERT-FR)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ARTICLE 2 : THE HACKER NEWS (AI SOC) -->
+                <div class="card">
+                    <div>
+                        <div class="card-top-meta">
+                            <span class="pill pill-purple">Axe 2 • The Hacker News</span>
+                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">20/11/2026</span>
+                        </div>
+                        <h4>The Path to AI Autonomy in the SOC</h4>
+                        <p>Selon une enquête a16z citée par l'article, <strong>55 % des RSSI</strong> craignent que les attaques accélérées par l'IA ne dépassent la capacité de réponse humaine. L'« AI SOC » devient prioritaire pour 2027, avec une autonomie progressive : automatisation de la collecte et du triage d'alertes (SIEM/EDR), tout en maintenant une validation humaine (<em>human-in-the-loop</em>), des mécanismes de rollback et une identité dédiée et journalisée pour l'agent IA.</p>
+                    </div>
+                    <div>
+                        <div class="tag-group">
+                            <span class="tech-tag">AI SOC</span>
+                            <span class="tech-tag">Human-in-the-loop</span>
+                            <span class="tech-tag">SIEM / EDR</span>
+                        </div>
+                        <a href="https://thehackernews.com/2026/11/the-path-to-ai-autonomy-in-soc.html" target="_blank" class="card-btn">
+                            🔗 Lire l'article source (The Hacker News)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ARTICLE 3 : PROXMOX VE 9.3 -->
+                <div class="card">
+                    <div>
+                        <div class="card-top-meta">
+                            <span class="pill">Axe 3 • Proxmox / inett</span>
+                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">25/11/2026</span>
+                        </div>
+                        <h4>Proxmox VE 9.3 : nouveautés et cycle de vie</h4>
+                        <p>Basée sur Debian 13.8 (Trixie) avec noyau Linux 7.3 en option, la sortie de <strong>Proxmox VE 9.3</strong> renforce la résilience en production : snapshots LVM à chaud, mode maintenance Haute Disponibilité (HA) et amélioration du SAN multipath. Proxmox VE 8 ayant atteint sa fin de support (EOL) le 31 août 2026, la migration vers la branche 9 est critique pour maintenir les correctifs de sécurité.</p>
+                    </div>
+                    <div>
+                        <div class="tag-group">
+                            <span class="tech-tag">Proxmox VE 9.3</span>
+                            <span class="tech-tag">Haute Disponibilité</span>
+                            <span class="tech-tag">Fin de support (EOL)</span>
+                        </div>
+                        <a href="https://www.inett.lu/fr/actualites/proxmox-ve-9-3/" target="_blank" class="card-btn">
+                            🔗 Lire l'article FR (inett)
+                        </a>
+                        <a href="https://www.proxmox.com/en/services/training-courses/videos/proxmox-virtual-environment/whats-new-in-proxmox-ve-9-3" target="_blank" class="card-btn" style="margin-top:8px; border-color:rgba(148,163,184,0.35); color:#cbd5e1;">
+                            🎥 Annonce officielle Proxmox
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ARTICLE 4 : SHIRUDO (OPENAI & CISCO ISOVALENT) -->
+                <div class="card">
+                    <div>
+                        <div class="card-top-meta">
+                            <span class="pill pill-gold">Ouverture • LeMagIT / Cyberdian</span>
+                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">26/11/2026</span>
+                        </div>
+                        <h4>Projet open-source Shirudo : agents IA &amp; filtres eBPF</h4>
+                        <p>Lancé par <strong>OpenAI et Cisco (Isovalent)</strong>, le projet open-source <em>Shirudo</em> exploite des agents IA pour générer dynamiquement des filtres noyau <strong>eBPF</strong> afin de protéger les systèmes Linux en temps réel. Cette initiative illustre la convergence entre automatisation intelligente et défense bas niveau, tout en rappelant l'importance du sandboxing pour éviter que l'agent ne devienne lui-même une surface d'attaque.</p>
+                    </div>
+                    <div>
+                        <div class="tag-group">
+                            <span class="tech-tag">eBPF / Noyau Linux</span>
+                            <span class="tech-tag">Agents IA</span>
+                            <span class="tech-tag">Open-Source</span>
+                        </div>
+                        <a href="https://www.cyberdian.com/blog/intrusion-au-chu-de-bordeaux-faille-pan-os-exploitee-et-projet-ebpf-shirudo-resorber-la-dette-technique-avant-le-passage-a-la-facture-electronique/" target="_blank" class="card-btn">
+                            🔗 Consulter la synthèse (Cyberdian)
+                        </a>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- SECTION 5 : COMPÉTENCES TECHNIQUES -->
