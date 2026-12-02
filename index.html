@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b1120' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><path d='M9 12l2 2 4-4' stroke='%2310b981'/></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- ?v=13 force le navigateur à charger le CSS complet avec Icare & AEGIS -->
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -180,7 +180,7 @@
                     </div>
                 </div>
                 <div style="flex-shrink: 0;">
-                    <a href="Tableau-de-Synthese-Mehdi-BENMOULAY.pdf" target="_blank" class="btn btn-primary">
+                    <a href="Tableau_de_Synth%C3%A8se%E2%80%94BTS_SIO_SISR_(Mehdi_BEN-MOULAY).pdf" target="_blank" class="btn btn-primary">
                         📄 Consulter le Tableau de Synthèse (PDF)
                     </a>
                 </div>
@@ -812,102 +812,246 @@
                 </div>
             </div>
 
-            <!-- SOUS-SECTION : ARTICLES DE VEILLE SÉLECTIONNÉS (2026) -->
+            <!-- SOUS-SECTION : ARTICLES DE VEILLE SÉLECTIONNÉS (2026) — FORMAT PRESSE AVEC VISUELS -->
             <h4 style="color:var(--text-muted); margin-top: 42px; margin-bottom: 18px; font-size: 1.05rem;">
                 📰 Articles de Veille Sélectionnés (2026) — Sources &amp; Synthèses
             </h4>
 
             <div class="grid-2">
                 <!-- ARTICLE 1 : ANSSI / CERT-FR -->
-                <div class="card">
-                    <div>
-                        <div class="card-top-meta">
-                            <span class="pill pill-green">Axe 1 • ANSSI / CERT-FR</span>
-                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">11/03/2026</span>
+                <article class="article-card">
+                    <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" target="_blank" class="article-cover" title="Lire le rapport officiel CERT-FR / ANSSI">
+                        <svg class="cover-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g-anssi" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#071a2f"/>
+                                    <stop offset="55%" stop-color="#0b2d39"/>
+                                    <stop offset="100%" stop-color="#051322"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="320" fill="url(#g-anssi)"/>
+                            <g stroke="#10b981" stroke-opacity="0.14" stroke-width="1">
+                                <line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/>
+                                <line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/>
+                                <line x1="128" y1="0" x2="128" y2="320"/><line x1="256" y1="0" x2="256" y2="320"/>
+                                <line x1="384" y1="0" x2="384" y2="320"/><line x1="512" y1="0" x2="512" y2="320"/>
+                            </g>
+                            <!-- Courbe hausse CVE -->
+                            <polyline points="40,250 140,235 230,205 330,175 430,130 560,72" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="560" cy="72" r="7" fill="#34d399"/>
+                            <text x="485" y="56" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#34d399">~50 000 CVE</text>
+                            <!-- Bouclier CERT-FR -->
+                            <g transform="translate(88, 72)">
+                                <path d="M55 0 L110 22 V68 C110 105 85 130 55 144 C25 130 0 105 0 68 V22 Z" fill="#0d233a" stroke="#34d399" stroke-width="3"/>
+                                <rect x="25" y="42" width="20" height="5" fill="#2563eb"/>
+                                <rect x="45" y="42" width="20" height="5" fill="#f8fafc"/>
+                                <rect x="65" y="42" width="20" height="5" fill="#ef4444"/>
+                                <text x="55" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#ffffff">ANSSI</text>
+                                <text x="55" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399">CERT-FR</text>
+                            </g>
+                            <text x="235" y="128" font-family="JetBrains Mono, monospace" font-size="13" fill="#94a3b8">RAPPORT CTI • CERTFR-2026-CTI-002</text>
+                            <text x="235" y="158" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Panorama Cybermenace</text>
+                        </svg>
+                        <img src="" data-og-url="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" data-local-src="img/veille-1.jpg" class="cover-img" style="display:none;" alt="Panorama de la cybermenace 2025 ANSSI">
+                        <div class="article-cover-overlay"></div>
+                        <div class="article-cover-top">
+                            <span class="pill pill-green">Axe 1 • Menaces &amp; CVE</span>
+                            <span class="article-date-badge">11/03/2026</span>
                         </div>
-                        <h4>Panorama de la cybermenace 2025 (CERTFR-2026-CTI-002)</h4>
-                        <p>Le rapport annuel de l'ANSSI met en évidence une explosion du volume de failles avec près de <strong>50 000 vulnérabilités publiées en 2025</strong>, confirmant les failles logicielles comme vecteur d'entrée majeur. Il souligne également l'entrée en vigueur au 11 septembre 2026 de l'obligation de signalement aux CSIRT nationaux des vulnérabilités activement exploitées, imposant une réactivité accrue aux équipes IT.</p>
-                    </div>
-                    <div>
-                        <div class="tag-group">
-                            <span class="tech-tag">ANSSI / CERT-FR</span>
-                            <span class="tech-tag">50 000 CVE</span>
-                            <span class="tech-tag">Conformité CSIRT</span>
+                        <div class="article-source-bar">
+                            <span>cert.cyber.gouv.fr</span>
+                            <span>ANSSI / CERT-FR ↗</span>
                         </div>
-                        <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" target="_blank" class="card-btn">
-                            🔗 Consulter la fiche officielle (CERT-FR)
-                        </a>
+                    </a>
+                    <div class="article-body">
+                        <div>
+                            <h4><a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" target="_blank">Panorama de la cybermenace 2025 (CERTFR-2026-CTI-002)</a></h4>
+                            <p>Le rapport annuel de l'ANSSI met en évidence une explosion du volume de failles avec près de <strong>50 000 vulnérabilités publiées en 2025</strong>, confirmant les failles logicielles comme vecteur d'entrée majeur. Il souligne également l'entrée en vigueur au 11 septembre 2026 de l'obligation de signalement aux CSIRT nationaux des vulnérabilités activement exploitées, imposant une réactivité accrue aux équipes IT.</p>
+                        </div>
+                        <div>
+                            <div class="tag-group">
+                                <span class="tech-tag">ANSSI / CERT-FR</span>
+                                <span class="tech-tag">50 000 CVE</span>
+                                <span class="tech-tag">Conformité CSIRT</span>
+                            </div>
+                            <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" target="_blank" class="card-btn">
+                                🔗 Lire l'article officiel (CERT-FR)
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- ARTICLE 2 : THE HACKER NEWS (AI SOC) -->
-                <div class="card">
-                    <div>
-                        <div class="card-top-meta">
-                            <span class="pill pill-purple">Axe 2 • The Hacker News</span>
-                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">20/11/2026</span>
+                <article class="article-card">
+                    <a href="https://thehackernews.com/2026/11/the-path-to-ai-autonomy-in-soc.html" target="_blank" class="article-cover" title="Lire l'article sur The Hacker News">
+                        <svg class="cover-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g-aisoc" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#170d2e"/>
+                                    <stop offset="55%" stop-color="#221347"/>
+                                    <stop offset="100%" stop-color="#0a0e24"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="320" fill="url(#g-aisoc)"/>
+                            <!-- Réseau neuronal abstrait -->
+                            <g stroke="#a855f7" stroke-opacity="0.35" stroke-width="1.5">
+                                <line x1="90" y1="90" x2="210" y2="155"/><line x1="90" y1="210" x2="210" y2="155"/>
+                                <line x1="210" y1="155" x2="340" y2="105"/><line x1="210" y1="155" x2="340" y2="215"/>
+                                <line x1="340" y1="105" x2="480" y2="155"/><line x1="340" y1="215" x2="480" y2="155"/>
+                            </g>
+                            <g fill="#c084fc">
+                                <circle cx="90" cy="90" r="6"/><circle cx="90" cy="210" r="6"/>
+                                <circle cx="210" cy="155" r="9" fill="#38bdf8"/>
+                                <circle cx="340" cy="105" r="7"/><circle cx="340" cy="215" r="7"/>
+                                <circle cx="480" cy="155" r="10" fill="#a855f7"/>
+                            </g>
+                            <rect x="445" y="122" width="145" height="66" rx="10" fill="#0b1026" stroke="#c084fc" stroke-width="2"/>
+                            <text x="517" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="800" fill="#ffffff">AI SOC</text>
+                            <text x="517" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#c084fc">HUMAN-IN-THE-LOOP</text>
+                            <text x="56" y="152" font-family="Inter, sans-serif" font-size="21" font-weight="800" fill="#ffffff">55 % des RSSI</text>
+                            <text x="56" y="176" font-family="JetBrains Mono, monospace" font-size="12" fill="#cbd5e1">Autonomie progressive SIEM / EDR</text>
+                        </svg>
+                        <img src="" data-og-url="https://thehackernews.com/2026/11/the-path-to-ai-autonomy-in-soc.html" data-local-src="img/veille-2.jpg" class="cover-img" style="display:none;" alt="The Path to AI Autonomy in the SOC">
+                        <div class="article-cover-overlay"></div>
+                        <div class="article-cover-top">
+                            <span class="pill pill-purple">Axe 2 • IA &amp; SecOps</span>
+                            <span class="article-date-badge">20/11/2026</span>
                         </div>
-                        <h4>The Path to AI Autonomy in the SOC</h4>
-                        <p>Selon une enquête a16z citée par l'article, <strong>55 % des RSSI</strong> craignent que les attaques accélérées par l'IA ne dépassent la capacité de réponse humaine. L'« AI SOC » devient prioritaire pour 2027, avec une autonomie progressive : automatisation de la collecte et du triage d'alertes (SIEM/EDR), tout en maintenant une validation humaine (<em>human-in-the-loop</em>), des mécanismes de rollback et une identité dédiée et journalisée pour l'agent IA.</p>
-                    </div>
-                    <div>
-                        <div class="tag-group">
-                            <span class="tech-tag">AI SOC</span>
-                            <span class="tech-tag">Human-in-the-loop</span>
-                            <span class="tech-tag">SIEM / EDR</span>
+                        <div class="article-source-bar">
+                            <span>thehackernews.com</span>
+                            <span>The Hacker News ↗</span>
                         </div>
-                        <a href="https://thehackernews.com/2026/11/the-path-to-ai-autonomy-in-soc.html" target="_blank" class="card-btn">
-                            🔗 Lire l'article source (The Hacker News)
-                        </a>
+                    </a>
+                    <div class="article-body">
+                        <div>
+                            <h4><a href="https://thehackernews.com/2026/11/the-path-to-ai-autonomy-in-soc.html" target="_blank">The Path to AI Autonomy in the SOC</a></h4>
+                            <p>Selon une enquête a16z citée par l'article, <strong>55 % des RSSI</strong> craignent que les attaques accélérées par l'IA ne dépassent la capacité de réponse humaine. L'« AI SOC » devient prioritaire pour 2027, avec une autonomie progressive : automatisation de la collecte et du triage d'alertes (SIEM/EDR), tout en maintenant une validation humaine (<em>human-in-the-loop</em>), des mécanismes de rollback et une identité dédiée et journalisée pour l'agent IA.</p>
+                        </div>
+                        <div>
+                            <div class="tag-group">
+                                <span class="tech-tag">AI SOC</span>
+                                <span class="tech-tag">Human-in-the-loop</span>
+                                <span class="tech-tag">SIEM / EDR</span>
+                            </div>
+                            <a href="https://thehackernews.com/2026/11/the-path-to-ai-autonomy-in-soc.html" target="_blank" class="card-btn">
+                                🔗 Lire l'article source (The Hacker News)
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- ARTICLE 3 : PROXMOX VE 9.3 -->
-                <div class="card">
-                    <div>
-                        <div class="card-top-meta">
-                            <span class="pill">Axe 3 • Proxmox / inett</span>
-                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">25/11/2026</span>
+                <article class="article-card">
+                    <a href="https://www.inett.lu/fr/actualites/proxmox-ve-9-3/" target="_blank" class="article-cover" title="Lire l'article Proxmox VE 9.3">
+                        <svg class="cover-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g-pve" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#07152b"/>
+                                    <stop offset="55%" stop-color="#0d2547"/>
+                                    <stop offset="100%" stop-color="#091326"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="320" fill="url(#g-pve)"/>
+                            <!-- Baies / Noeuds Cluster -->
+                            <g transform="translate(56, 78)">
+                                <rect x="0" y="0" width="150" height="44" rx="7" fill="#0b172e" stroke="#38bdf8" stroke-width="2"/>
+                                <circle cx="22" cy="22" r="5" fill="#10b981"/><text x="38" y="27" font-family="JetBrains Mono, monospace" font-size="13" fill="#e2e8f0">NODE-01 • HA</text>
+                                <rect x="0" y="58" width="150" height="44" rx="7" fill="#0b172e" stroke="#38bdf8" stroke-width="2"/>
+                                <circle cx="22" cy="80" r="5" fill="#10b981"/><text x="38" y="85" font-family="JetBrains Mono, monospace" font-size="13" fill="#e2e8f0">LXC / LVM</text>
+                                <rect x="0" y="116" width="150" height="44" rx="7" fill="#0b172e" stroke="#f59e0b" stroke-width="2"/>
+                                <circle cx="22" cy="138" r="5" fill="#f59e0b"/><text x="38" y="143" font-family="JetBrains Mono, monospace" font-size="13" fill="#fde68a">SAN Multipath</text>
+                            </g>
+                            <text x="245" y="125" font-family="JetBrains Mono, monospace" font-size="13" fill="#38bdf8">DEBIAN 13.8 • LINUX 7.3</text>
+                            <text x="245" y="165" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#ffffff">Proxmox VE 9.3</text>
+                            <text x="245" y="195" font-family="JetBrains Mono, monospace" font-size="13" fill="#94a3b8">Snapshots LVM à chaud • HA Maintenance</text>
+                        </svg>
+                        <img src="" data-og-url="https://www.inett.lu/fr/actualites/proxmox-ve-9-3/" data-local-src="img/veille-3.jpg" class="cover-img" style="display:none;" alt="Proxmox VE 9.3 nouveautés">
+                        <div class="article-cover-overlay"></div>
+                        <div class="article-cover-top">
+                            <span class="pill">Axe 3 • Virtualisation</span>
+                            <span class="article-date-badge">25/11/2026</span>
                         </div>
-                        <h4>Proxmox VE 9.3 : nouveautés et cycle de vie</h4>
-                        <p>Basée sur Debian 13.8 (Trixie) avec noyau Linux 7.3 en option, la sortie de <strong>Proxmox VE 9.3</strong> renforce la résilience en production : snapshots LVM à chaud, mode maintenance Haute Disponibilité (HA) et amélioration du SAN multipath. Proxmox VE 8 ayant atteint sa fin de support (EOL) le 31 août 2026, la migration vers la branche 9 est critique pour maintenir les correctifs de sécurité.</p>
-                    </div>
-                    <div>
-                        <div class="tag-group">
-                            <span class="tech-tag">Proxmox VE 9.3</span>
-                            <span class="tech-tag">Haute Disponibilité</span>
-                            <span class="tech-tag">Fin de support (EOL)</span>
+                        <div class="article-source-bar">
+                            <span>proxmox.com / inett.lu</span>
+                            <span>Proxmox · inett ↗</span>
                         </div>
-                        <a href="https://www.inett.lu/fr/actualites/proxmox-ve-9-3/" target="_blank" class="card-btn">
-                            🔗 Lire l'article FR (inett)
-                        </a>
-                        <a href="https://www.proxmox.com/en/services/training-courses/videos/proxmox-virtual-environment/whats-new-in-proxmox-ve-9-3" target="_blank" class="card-btn" style="margin-top:8px; border-color:rgba(148,163,184,0.35); color:#cbd5e1;">
-                            🎥 Annonce officielle Proxmox
-                        </a>
+                    </a>
+                    <div class="article-body">
+                        <div>
+                            <h4><a href="https://www.inett.lu/fr/actualites/proxmox-ve-9-3/" target="_blank">Proxmox VE 9.3 : nouveautés et cycle de vie</a></h4>
+                            <p>Basée sur Debian 13.8 (Trixie) avec noyau Linux 7.3 en option, la sortie de <strong>Proxmox VE 9.3</strong> renforce la résilience en production : snapshots LVM à chaud, mode maintenance Haute Disponibilité (HA) et amélioration du SAN multipath. Proxmox VE 8 ayant atteint sa fin de support (EOL) le 31 août 2026, la migration vers la branche 9 est critique pour maintenir les correctifs de sécurité.</p>
+                        </div>
+                        <div>
+                            <div class="tag-group">
+                                <span class="tech-tag">Proxmox VE 9.3</span>
+                                <span class="tech-tag">Haute Disponibilité</span>
+                                <span class="tech-tag">Fin de support (EOL)</span>
+                            </div>
+                            <a href="https://www.inett.lu/fr/actualites/proxmox-ve-9-3/" target="_blank" class="card-btn">
+                                🔗 Lire l'article FR (inett)
+                            </a>
+                            <a href="https://www.proxmox.com/en/services/training-courses/videos/proxmox-virtual-environment/whats-new-in-proxmox-ve-9-3" target="_blank" class="card-btn" style="margin-top:8px; border-color:rgba(148,163,184,0.35); color:#cbd5e1;">
+                                🎥 Annonce officielle Proxmox
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- ARTICLE 4 : SHIRUDO (OPENAI & CISCO ISOVALENT) -->
-                <div class="card">
-                    <div>
-                        <div class="card-top-meta">
-                            <span class="pill pill-gold">Ouverture • LeMagIT / Cyberdian</span>
-                            <span class="mono" style="font-size:0.75rem; color:var(--text-dim);">26/11/2026</span>
+                <article class="article-card">
+                    <a href="https://www.cyberdian.com/blog/intrusion-au-chu-de-bordeaux-faille-pan-os-exploitee-et-projet-ebpf-shirudo-resorber-la-dette-technique-avant-le-passage-a-la-facture-electronique/" target="_blank" class="article-cover" title="Lire la synthèse sur Shirudo et eBPF">
+                        <svg class="cover-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g-ebpf" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#1f1408"/>
+                                    <stop offset="50%" stop-color="#2b1b0e"/>
+                                    <stop offset="100%" stop-color="#0b1122"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="320" fill="url(#g-ebpf)"/>
+                            <!-- Couches noyau eBPF -->
+                            <g transform="translate(52, 86)">
+                                <rect x="0" y="0" width="165" height="36" rx="6" fill="#0c1324" stroke="#f59e0b" stroke-width="2"/>
+                                <text x="82" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#fbbf24">AI AGENTS</text>
+                                <line x1="82" y1="36" x2="82" y2="56" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+                                <rect x="0" y="56" width="165" height="36" rx="6" fill="#0c1324" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="82" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#38bdf8">eBPF FILTERS</text>
+                                <line x1="82" y1="92" x2="82" y2="112" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+                                <rect x="0" y="112" width="165" height="36" rx="6" fill="#0c1324" stroke="#10b981" stroke-width="2"/>
+                                <text x="82" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#34d399">LINUX KERNEL</text>
+                            </g>
+                            <text x="255" y="128" font-family="JetBrains Mono, monospace" font-size="13" fill="#fbbf24">OPENAI × CISCO ISOVALENT</text>
+                            <text x="255" y="168" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#ffffff">Projet Shirudo</text>
+                            <text x="255" y="198" font-family="JetBrains Mono, monospace" font-size="13" fill="#cbd5e1">Défense noyau dynamique &amp; Open-Source</text>
+                        </svg>
+                        <img src="" data-og-url="https://www.cyberdian.com/blog/intrusion-au-chu-de-bordeaux-faille-pan-os-exploitee-et-projet-ebpf-shirudo-resorber-la-dette-technique-avant-le-passage-a-la-facture-electronique/" data-local-src="img/veille-4.jpg" class="cover-img" style="display:none;" alt="Projet open-source Shirudo eBPF">
+                        <div class="article-cover-overlay"></div>
+                        <div class="article-cover-top">
+                            <span class="pill pill-gold">Ouverture • eBPF &amp; IA</span>
+                            <span class="article-date-badge">26/11/2026</span>
                         </div>
-                        <h4>Projet open-source Shirudo : agents IA &amp; filtres eBPF</h4>
-                        <p>Lancé par <strong>OpenAI et Cisco (Isovalent)</strong>, le projet open-source <em>Shirudo</em> exploite des agents IA pour générer dynamiquement des filtres noyau <strong>eBPF</strong> afin de protéger les systèmes Linux en temps réel. Cette initiative illustre la convergence entre automatisation intelligente et défense bas niveau, tout en rappelant l'importance du sandboxing pour éviter que l'agent ne devienne lui-même une surface d'attaque.</p>
-                    </div>
-                    <div>
-                        <div class="tag-group">
-                            <span class="tech-tag">eBPF / Noyau Linux</span>
-                            <span class="tech-tag">Agents IA</span>
-                            <span class="tech-tag">Open-Source</span>
+                        <div class="article-source-bar">
+                            <span>cyberdian.com / LeMagIT</span>
+                            <span>LeMagIT · Cyberdian ↗</span>
                         </div>
-                        <a href="https://www.cyberdian.com/blog/intrusion-au-chu-de-bordeaux-faille-pan-os-exploitee-et-projet-ebpf-shirudo-resorber-la-dette-technique-avant-le-passage-a-la-facture-electronique/" target="_blank" class="card-btn">
-                            🔗 Consulter la synthèse (Cyberdian)
-                        </a>
+                    </a>
+                    <div class="article-body">
+                        <div>
+                            <h4><a href="https://www.cyberdian.com/blog/intrusion-au-chu-de-bordeaux-faille-pan-os-exploitee-et-projet-ebpf-shirudo-resorber-la-dette-technique-avant-le-passage-a-la-facture-electronique/" target="_blank">Projet open-source Shirudo : agents IA &amp; filtres eBPF</a></h4>
+                            <p>Lancé par <strong>OpenAI et Cisco (Isovalent)</strong>, le projet open-source <em>Shirudo</em> exploite des agents IA pour générer dynamiquement des filtres noyau <strong>eBPF</strong> afin de protéger les systèmes Linux en temps réel. Cette initiative illustre la convergence entre automatisation intelligente et défense bas niveau, tout en rappelant l'importance du sandboxing pour éviter que l'agent ne devienne lui-même une surface d'attaque.</p>
+                        </div>
+                        <div>
+                            <div class="tag-group">
+                                <span class="tech-tag">eBPF / Noyau Linux</span>
+                                <span class="tech-tag">Agents IA</span>
+                                <span class="tech-tag">Open-Source</span>
+                            </div>
+                            <a href="https://www.cyberdian.com/blog/intrusion-au-chu-de-bordeaux-faille-pan-os-exploitee-et-projet-ebpf-shirudo-resorber-la-dette-technique-avant-le-passage-a-la-facture-electronique/" target="_blank" class="card-btn">
+                                🔗 Consulter la synthèse (Cyberdian)
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
@@ -2253,6 +2397,49 @@ $ tar -czf /backups/world-$(date +%F_%H-%M).tar.gz /opt/server/worlds/</div>
             requestAnimationFrame(animateGalaxy);
         }
         animateGalaxy();
+
+        // --- CHARGEMENT AUTOMATIQUE DES VRAIES IMAGES DES ARTICLES DE VEILLE (OG:IMAGE) ---
+        (function loadArticleCovers() {
+            const covers = document.querySelectorAll('img.cover-img[data-og-url]');
+            covers.forEach(async (img) => {
+                const articleUrl = img.getAttribute('data-og-url');
+                const localSrc = img.getAttribute('data-local-src');
+
+                const showImage = (url) => {
+                    if (!url) return false;
+                    img.onload = () => { img.style.display = 'block'; };
+                    img.onerror = () => { img.style.display = 'none'; };
+                    img.src = url;
+                    return true;
+                };
+
+                try {
+                    // 1) Vérifie si une image locale (img/veille-X.jpg) a été ajoutée manuellement
+                    const localCheck = await fetch(localSrc, { method: 'HEAD' });
+                    if (localCheck.ok) {
+                        showImage(localSrc);
+                        return;
+                    }
+                } catch (_) {}
+
+                try {
+                    // 2) Récupère automatiquement la vraie image de couverture (og:image) de l'article
+                    const res = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(articleUrl));
+                    if (res.ok) {
+                        const json = await res.json();
+                        const realImg = json?.data?.image?.url;
+                        if (realImg) {
+                            showImage(realImg);
+                            return;
+                        }
+                    }
+                    // 3) Si l'article n'a pas d'og:image (ex: page CERT-FR), charge un aperçu réel de la page
+                    showImage('https://api.microlink.io/?url=' + encodeURIComponent(articleUrl) + '&screenshot=true&meta=false&embed=screenshot.url');
+                } catch (_) {
+                    // En cas d'absence de réseau, le visuel SVG intégré reste affiché proprement
+                }
+            });
+        })();
     </script>
 </body>
 </html>
