@@ -1481,17 +1481,17 @@ footer {
     margin-bottom: 4px;
 }
 
-@media (max-width: 1120px) {
-    .nav-brand-role { display: none; }
-}
 
-@media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-identity { flex-direction: column !important; text-align: center; }
-    .hero-text-block { align-items: center !important; }
-    .hero h1 { white-space: normal !important; text-align: center; }
-    .grid-2 { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .modal-content { padding: 24px 20px; }
-    .chap-nav-footer { grid-template-columns: 1fr; }
+/* --- CARTES ARTICLES DE VEILLE (STYLE PRESSE / MÉDIA AVEC IMAGE) --- */
+.article-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(12px);
+    position: relative;
 }
