@@ -9,6 +9,129 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- ?v=13 force le navigateur à charger le CSS complet avec Icare & AEGIS -->
     <link rel="stylesheet" href="style.css?v=14">
+    <style>
+        /* Styles des cartes Articles de Veille intégrés directement pour garantir l'affichage */
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            position: relative;
+        }
+        .article-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 25px rgba(56, 189, 248, 0.14);
+        }
+        .article-cover {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            display: block;
+            background: #070d1f;
+            flex-shrink: 0;
+        }
+        .article-cover svg.cover-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+        .article-cover img.cover-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 2;
+            transition: transform 0.45s ease;
+        }
+        .article-cover img.cover-img.contain-light {
+            object-fit: contain;
+            background: #f8fafc;
+            padding: 18px 24px 34px 24px;
+        }
+        .article-card:hover .article-cover svg.cover-svg,
+        .article-card:hover .article-cover img.cover-img {
+            transform: scale(1.04);
+        }
+        .article-cover-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(3, 4, 11, 0.12) 0%, rgba(3, 4, 11, 0.72) 100%);
+            z-index: 3;
+            pointer-events: none;
+        }
+        .article-cover-top {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 4;
+            gap: 8px;
+        }
+        .article-date-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #f8fafc;
+            background: rgba(3, 7, 18, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 4px 10px;
+            border-radius: 6px;
+            backdrop-filter: blur(6px);
+        }
+        .article-source-bar {
+            position: absolute;
+            bottom: 10px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 4;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: #f1f5f9;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+        }
+        .article-body {
+            padding: 22px 24px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .article-body h4 {
+            font-size: 1.16rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+        .article-body h4 a:hover {
+            color: var(--accent);
+        }
+        .article-body p {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.62;
+        }
+    </style>
 </head>
 <body>
 
@@ -852,7 +975,7 @@
                             <text x="235" y="128" font-family="JetBrains Mono, monospace" font-size="13" fill="#94a3b8">RAPPORT CTI • CERTFR-2026-CTI-002</text>
                             <text x="235" y="158" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Panorama Cybermenace</text>
                         </svg>
-                        <img src="" data-og-url="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" data-local-src="img/veille-1.jpg" class="cover-img" style="display:none;" alt="Panorama de la cybermenace 2025 ANSSI">
+                        <img src="" data-og-url="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/" data-local-src="img/veille-1.jpg" class="cover-img contain-light" style="display:none;" alt="Panorama de la cybermenace 2025 ANSSI">
                         <div class="article-cover-overlay"></div>
                         <div class="article-cover-top">
                             <span class="pill pill-green">Axe 1 • Menaces &amp; CVE</span>
@@ -2407,7 +2530,7 @@ $ tar -czf /backups/world-$(date +%F_%H-%M).tar.gz /opt/server/worlds/</div>
 
                 const showImage = (url) => {
                     if (!url) return false;
-                    img.onload = () => { img.style.display = 'block'; };
+                    img.onload = () => { img.style.display = 'block'; const svg = img.parentElement.querySelector('svg.cover-svg'); if (svg) svg.style.opacity = '0'; };
                     img.onerror = () => { img.style.display = 'none'; };
                     img.src = url;
                     return true;
